@@ -146,7 +146,7 @@ KEYWORD_CATEGORY = [
     ("패션·뷰티", [
         "페이스워시", "클렌징", "크림", "세럼", "에센스", "로션", "스킨", "향수",
         "화장품", "립스틱", "립밤", "립글로우", "립 틴트", "쿠션", "파운데이션", "마스크팩",
-        "선크림", "샴푸", "헤어", "티셔츠", "셔츠", "바지", "팬츠", "자켓", "재킷", "코트",
+        "선크림", "샴푸", "헤어토닉", "헤어트리트먼트", "티셔츠", "셔츠", "바지", "팬츠", "자켓", "재킷", "코트",
         "패딩", "점퍼", "후리스", "맨투맨", "니트", "신발", "운동화", "러닝화", "부츠",
         "가방", "백팩", "모자", "양말", "속옷", "브래지어", "지갑", "벨트", "주얼리",
         "귀걸이", "목걸이",
@@ -171,7 +171,13 @@ KEYWORD_CATEGORY = [
         "탄산", "주스", "녹차", "홍차", "보리차", "두유", "요거트", "떠먹는",
         "생막창", "삼겹", "목살", "갈비", "돈까스", "튀김", "누룽지", "시리얼",
         "푸룬", "찌개", "삼계탕", "순대국", "냉동", "아르기닌",
+        "첵스초코", "켈로그", "콘푸레이크", "오레오", "아이스크림", "빙과",
     ]),
+]
+
+# 다른 카테고리 키워드와 겹쳐 오판되기 쉬운 단어는 먼저 처리한다.
+PRE_CHECK_CATEGORY = [
+    ("식품", ("아이스크림", "빙과")),
 ]
 
 SOLD_OUT_KW = ("품절", "일시품절", "재고없음")
@@ -355,6 +361,10 @@ def strip_mall_prefix(title: str) -> str:
 
 def kw_category(title: str) -> str | None:
     t = title.lower()
+    for cat, keywords in PRE_CHECK_CATEGORY:
+        for kw in keywords:
+            if kw.lower() in t:
+                return cat
     for cat, keywords in KEYWORD_CATEGORY:
         for kw in keywords:
             if kw.lower() in t:
@@ -364,7 +374,7 @@ def kw_category(title: str) -> str | None:
 
 PET_KW = ("고양이", "강아지", "반려동물", "애완", "펫")
 # 원본 게시판 분류가 엇갈리기 쉬운 카테고리 — 이 경우에만 제목 키워드로 교정한다.
-OVERRIDE_MAPPED_CATS = {"생활용품", "생활/식품", "출산/육아", "디지털/가전"}
+OVERRIDE_MAPPED_CATS = {"생활용품", "생활/식품", "출산/육아", "디지털/가전", "가전"}
 
 
 def classify_category(raw_cat: str | None, title: str) -> str:
@@ -380,6 +390,9 @@ def classify_category(raw_cat: str | None, title: str) -> str:
         return kw or "기타"
     if raw_key in OVERRIDE_MAPPED_CATS and kw and kw != mapped:
         # 원본 게시판 분류가 엉뚱한 경우(예: 닭날개→디지털/가전) 제목 키워드로 교정
+        return kw
+    if mapped == "패션·뷰티" and kw in ("자취·생필품", "식품"):
+        # 의류 게시판에 올라온 생활용품(문풍지 등) 교정
         return kw
     return mapped
 
