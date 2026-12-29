@@ -40,7 +40,7 @@ KST = timezone(timedelta(hours=9))
 
 BRAND = "핫딜탐지기"
 USER_AGENT = (
-    "HotdealRadar/1.0 (+https://github.com/rlagorl2-prog/hotdeal-tamjigi; "
+    "HotdealRadar/1.0 (+https://github.com/hotdeal-tamjigi/hotdeal-tamjigi.github.io; "
     "personal deal aggregator; public RSS reader)"
 )
 REQUEST_TIMEOUT = 25

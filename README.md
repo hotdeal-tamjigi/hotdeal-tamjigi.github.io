@@ -2,8 +2,8 @@
 
 > **역대 최저일 때만 올리는 진짜 핫딜** — 실시간 핫딜을 한눈에 보고, 스레드 공유 문구까지 한 번에 복사하는 공개 정적 웹사이트
 
-- **사이트 (GitHub Pages)**: https://rlagorl2-prog.github.io/hotdeal-tamjigi/
-- **저장소**: https://github.com/rlagorl2-prog/hotdeal-tamjigi
+- **사이트 (GitHub Pages)**: https://hotdeal-tamjigi.github.io/
+- **저장소**: https://github.com/hotdeal-tamjigi/hotdeal-tamjigi.github.io
 - **Threads**: [@hotdeal_tamjigi](https://www.threads.net/@hotdeal_tamjigi)
 
 ---
@@ -56,7 +56,7 @@ GitHub Pages는 `main` 브랜치 **`/` (root)** 에서 바로 서빙합니다.
 | 핫딜 두더지 (dudeoji.com) 공개 RSS | `https://dudeoji.com/rss.xml` | 최신 딜 20여 건 + **원문의 가격 라벨**(`기록상 최저`, `N월 N일 이후 최저`, `지난 기록보다 저렴한 편` 등) |
 
 추가로, 선별된 딜에 한해 핫딜알림 상세 페이지를 **딜당 1회**(요청 간 1.2초 간격) 읽어 `원본 딜 보기` 링크를 가져옵니다.
-(User-Agent: `HotdealRadar/1.0 (+https://github.com/rlagorl2-prog/hotdeal-tamjigi; ... public RSS reader)`)
+(User-Agent: `HotdealRadar/1.0 (+https://github.com/hotdeal-tamjigi/hotdeal-tamjigi.github.io; ... public RSS reader)`)
 
 ### 절대 지어내지 않는 것
 
