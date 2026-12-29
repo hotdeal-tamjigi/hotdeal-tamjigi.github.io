@@ -44,11 +44,16 @@ USER_AGENT = (
     "personal deal aggregator; public RSS reader)"
 )
 REQUEST_TIMEOUT = 25
+DETAIL_TIMEOUT = 15          # 상세 페이지 요청 타임아웃(초) — 짧게
 DETAIL_PAUSE_SEC = 1.2      # 상세 페이지 요청 사이 간격(초)
 MAX_DETAIL_FETCH = 32       # 상세 페이지 최대 요청 수 (딜당 1회)
 MAX_DEALS = 30              # 사이트에 싣는 최대 딜 수
 MAX_AGE_HOURS = 24          # 이 시간 안에 올라온 딜만
 MIN_DEALS_OK = 5            # 이보다 적으면 실패로 보고 기존 파일 유지
+
+# 상세 페이지에서 얻은 원본 링크·썸네일 캐시 (같은 딜은 다시 요청하지 않음)
+CACHE_PATH = SITE_DIR / "image_cache.json"
+MAX_CACHE_ITEMS = 600
 
 FEEDS = [
     {
@@ -158,6 +163,7 @@ KEYWORD_CATEGORY = [
         "제습제", "제습", "곰팡이", "해충", "옷걸이", "선반", "매트", "커튼", "빨래",
         "세탁", "식기", "텀블러", "도마", "냄비", "프라이팬", "행거", "수납",
         "화분", "손소독", "마스크", "면봉", "전등", "소켓", "문풍지", "단열",
+        "지퍼백", "행주", "종이컵", "호일", "키친", "빨대",
     ]),
     ("식품", [
         "삼겹살", "소시지", "치킨", "피자", "김치", "쌀", "경기미", "생수", "음료", "커피",
@@ -185,7 +191,7 @@ ENDED_KW = ("판매종료", "판매 종료", "행사종료", "행사 종료", "�
 
 
 # ────────────────────────────── 유틸 ──────────────────────────────
-def fetch_text(url: str) -> str:
+def fetch_text(url: str, timeout: float | None = None) -> str:
     req = urllib.request.Request(
         url,
         headers={
@@ -195,7 +201,7 @@ def fetch_text(url: str) -> str:
             "Accept-Language": "ko-KR,ko;q=0.9",
         },
     )
-    with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+    with urllib.request.urlopen(req, timeout=timeout or REQUEST_TIMEOUT) as resp:
         raw = resp.read()
         charset = resp.headers.get_content_charset() or "utf-8"
     return raw.decode(charset, errors="replace")
@@ -511,6 +517,7 @@ def parse_hotdeals_feed(xml_text: str) -> tuple[list[dict], dict]:
             "price_context": None,
             "url": link,            # 상세 페이지에서 '원본 딜 보기' 링크로 교체됨
             "detail_url": link,
+            "image": None,          # 상세 페이지의 대표 썸네일(있으면 채움)
             "dudeoji_url": None,
             "posted_at": to_iso_kst(posted),
             "_posted": posted,
@@ -535,6 +542,10 @@ def parse_dudeoji_feed(xml_text: str) -> tuple[list[dict], dict]:
         link = (it.findtext("link") or "").strip()
         pub = (it.findtext("pubDate") or "").strip()
         desc = clean_text(it.findtext("description") or "")
+        enc = it.find("enclosure")
+        enclosure_img = (enc.attrib.get("url") or "").strip() if enc is not None else ""
+        if not enclosure_img.startswith("http"):
+            enclosure_img = ""
 
         posted = parse_rfc822_kst(pub)
         if not posted:
@@ -595,6 +606,7 @@ def parse_dudeoji_feed(xml_text: str) -> tuple[list[dict], dict]:
             "price_context": label,
             "url": link,
             "detail_url": link,
+            "image": enclosure_img or None,
             "dudeoji_url": link,
             "posted_at": to_iso_kst(posted),
             "_posted": posted,
@@ -606,25 +618,98 @@ def parse_dudeoji_feed(xml_text: str) -> tuple[list[dict], dict]:
     return out, meta
 
 
-# ────────────────────────────── 상세 페이지 (원본 딜 링크) ──────────────────────────────
-def fetch_source_link(detail_url: str) -> str | None:
-    """핫딜알림 상세 페이지의 '원본 딜 보기' 링크를 추출한다."""
-    try:
-        page = fetch_text(detail_url)
-    except Exception as e:  # noqa: BLE001
-        print(f"  ! 상세 페이지 실패 {detail_url}: {e}", file=sys.stderr)
+# ────────────────────────────── 상세 페이지 (원본 딜 링크 + 대표 썸네일) ──────────────────────────────
+def extract_hero_image(page: str) -> str | None:
+    """
+    핫딜알림 상세 페이지의 대표 썸네일(‘dx-thumb’ 안의 deal-image)만 추출한다.
+    추천 상품 섬네일·사이드바 광고 이미지(coupangcdn 등)는 절대 건드리지 않는다.
+    ”og:image”는 브랜드 문구가 박힌 카드 이미지라서 사용하지 않는다.
+    """
+    i = page.find('class="dx-thumb"')
+    if i < 0:
+        return None
+    seg = page[i:i + 80000]
+    m = re.search(r'<img[^>]*class="deal-image"[^>]*>', seg)
+    if not m:
+        for im in re.finditer(r'<img[^>]*>', seg[:20000]):
+            if 'class="deal-image"' in im.group(0):
+                m = im
+                break
+    if not m:
         return None
 
+    tag = m.group(0)
+    url = None
+    srcset = re.search(r'srcSet="([^"]+)"', tag) or re.search(r'srcset="([^"]+)"', tag)
+    if srcset:
+        cands = {}
+        for part in H.unescape(srcset.group(1)).split(","):
+            mm = re.search(r"(\S+)\s+(\d+)w", part.strip())
+            if mm:
+                cands[int(mm.group(2))] = mm.group(1)
+        for w in (384, 640, 256, 128, 750, 1080):
+            if w in cands:
+                url = cands[w]
+                break
+        if url is None and cands:
+            url = cands[sorted(cands)[0]]
+    if url is None:
+        src = re.search(r'src="([^"]+)"', tag)
+        if src:
+            url = H.unescape(src.group(1))
+    if not url:
+        return None
+
+    url = url.strip()
+    if url.startswith("/"):
+        url = "https://www.hotdeals.kr" + url
+    if not url.startswith("http") or "app-icon" in url:
+        return None
+    return url
+
+
+def fetch_detail(detail_url: str) -> tuple[str | None, str | None]:
+    """상세 페이지 1회 요청으로 원본 딜 링크와 대표 썸네일을 함께 가져온다."""
+    try:
+        page = fetch_text(detail_url, timeout=DETAIL_TIMEOUT)
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! 상세 페이지 실패 {detail_url}: {e}", file=sys.stderr)
+        return None, None
+
+    src_url = None
     m = re.search(r'href="([^"]+)"[^>]*>\s*원본 딜 보기\s*</a>', page)
     if not m:
         m = re.search(r'class="dx-secondary"\s+href="([^"]+)"', page)
     if m:
         url = H.unescape(m.group(1)).strip()
         if url.startswith("http"):
-            return url
+            src_url = url
 
-    # 상세 페이지에서 확인된 링크가 없으면 호출부에서 detail_url을 그대로 쓰게 None 반환
-    return None
+    return src_url, extract_hero_image(page)
+
+
+def load_cache() -> dict:
+    try:
+        data = json.loads(CACHE_PATH.read_text(encoding="utf-8"))
+        items = data.get("items")
+        if isinstance(items, dict):
+            return items
+    except Exception:  # noqa: BLE001
+        pass
+    return {}
+
+
+def save_cache(items: dict, now: datetime) -> None:
+    pruned = dict(sorted(items.items(), key=lambda kv: kv[1].get("ts", ""), reverse=True)[:MAX_CACHE_ITEMS])
+    payload = {
+        "updated_at": to_iso_kst(now),
+        "count": len(pruned),
+        "items": pruned,
+    }
+    tmp = CACHE_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    tmp.replace(CACHE_PATH)
+    print(f"  → {CACHE_PATH.name} 갱신 ({len(pruned)}건 캐시)")
 
 
 # ────────────────────────────── 병합 · 선별 ──────────────────────────────
@@ -655,6 +740,8 @@ def merge_candidates(cands: list[dict]) -> list[dict]:
                 primary["price_context"] = o["price_context"]
             if not primary.get("dudeoji_url") and o.get("dudeoji_url"):
                 primary["dudeoji_url"] = o["dudeoji_url"]
+            if not primary.get("image") and o.get("image"):
+                primary["image"] = o["image"]
             # 원본 커뮤니티 출처가 비어있으면 다른 레코드에서 보충
             if (not primary.get("source_name") or primary["source_name"] == "커뮤니티 핫딜") and o.get("source_name"):
                 primary["source_name"] = o["source_name"]
@@ -735,7 +822,7 @@ def select_deals(cands: list[dict], max_deals: int = MAX_DEALS) -> list[dict]:
 
 
 # ────────────────────────────── 메인 ──────────────────────────────
-def build_dataset() -> dict:
+def build_dataset(write_cache: bool = True) -> dict:
     t0 = now_kst()
     print(f"[{t0.isoformat(timespec='seconds')}] 핫딜탐지기 수집 시작 · 브랜드: {BRAND}")
 
@@ -779,17 +866,50 @@ def build_dataset() -> dict:
     # 3) 선별
     picked = select_deals(fresh, MAX_DEALS)
 
-    # 4) 상세 페이지에서 원본 딜 링크 확보 (딜당 1회, 간격 두고)
+    # 4) 상세 페이지에서 원본 딜 링크 + 대표 썸네일 확보 (딜당 1회, 간격 두고)
+    #    이미 받아 둔 딜은 image_cache.json 에서 재사용 → 반복 실행 시 요청 최소화
+    cache = load_cache()
+    cache_dirty = False
     detail_calls = 0
+    cached_hits = 0
     for d in picked:
-        if d.get("_needs_detail") and d.get("detail_url") and detail_calls < MAX_DETAIL_FETCH:
+        detail_url = d.get("detail_url") or ""
+        cached = cache.get(detail_url) if detail_url else None
+
+        if d.get("_needs_detail") and detail_url:
+            if cached and cached.get("url"):
+                # 캐시 적중: 상세 페이지를 다시 요청하지 않는다
+                d["url"] = cached.get("url") or d["url"]
+                if cached.get("image"):
+                    d["image"] = cached.get("image")
+                cached_hits += 1
+                continue
+            if detail_calls >= MAX_DETAIL_FETCH:
+                continue
             if detail_calls > 0:
                 time.sleep(DETAIL_PAUSE_SEC)
             detail_calls += 1
-            src = fetch_source_link(d["detail_url"])
+            src, image = fetch_detail(detail_url)
             if src:
                 d["url"] = src
-            # 상세 페이지에서 확인된 링크가 없으면 detail_url을 그대로 사용
+            if image:
+                d["image"] = image
+            cache[detail_url] = {
+                "url": d["url"],
+                "image": d.get("image"),
+                "ts": to_iso_kst(now_kst()),
+            }
+            cache_dirty = True
+        elif detail_url and d.get("image") and detail_url not in cache:
+            # 핫딜 두더지 RSS enclosure 등에서 온 썸네일도 캐시에 저장
+            cache[detail_url] = {
+                "url": d["url"],
+                "image": d.get("image"),
+                "ts": to_iso_kst(now_kst()),
+            }
+            cache_dirty = True
+
+    print(f"  · 상세 페이지 요청 {detail_calls}건 · 캐시 재사용 {cached_hits}건")
 
     # 5) 출력용 레코드 정리
     deals = []
@@ -812,6 +932,7 @@ def build_dataset() -> dict:
             "platform": d["platform"],
             "url": d["url"],
             "detail_url": d["detail_url"],
+            "image": d.get("image") or None,
             "posted_at": d["posted_at"],
             "is_jachi": d["category"] == "자취·생필품",
         })
@@ -830,6 +951,9 @@ def build_dataset() -> dict:
         sm["used"] = used.get(sm["id"], 0)
 
     now = now_kst()
+    if write_cache and cache_dirty:
+        save_cache(cache, now)
+
     return {
         "brand": BRAND,
         "tagline": "역대 최저일 때만 올리는 진짜 핫딜",
@@ -867,7 +991,7 @@ def main() -> int:
     args = ap.parse_args()
 
     try:
-        dataset = build_dataset()
+        dataset = build_dataset(write_cache=not args.dry_run)
     except Exception as e:  # noqa: BLE001
         print(f"수집 실패 — 기존 파일을 유지합니다: {e}", file=sys.stderr)
         return 1

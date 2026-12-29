@@ -244,6 +244,7 @@
   .card.is-off { background: #eff0f3; opacity: .62; }
   .card.is-off .card-title { color: var(--muted); }
   .card.is-off .price-now strong { text-decoration: line-through; color: var(--muted); }
+  .card.is-off .thumb { filter: grayscale(1); }
 
   .badges { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
   .badge {
@@ -267,6 +268,38 @@
   .badge-jachi { background: #eefaf1; color: #176c3c; border: 1px solid #bfe6cc; font-weight: 800; }
   .badge-status { background: #e2e5ea; color: #363c46; }
 
+  .card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .thumb {
+    flex: none;
+    width: 92px;
+    height: 92px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: linear-gradient(135deg, #f3f5f8, #e9edf2);
+    display: grid;
+    place-items: center;
+  }
+  .thumb img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .thumb-fallback {
+    grid-area: 1 / 1;
+    font-size: 30px;
+    line-height: 1;
+    opacity: .5;
+    user-select: none;
+  }
+
   .card-title {
     margin: 10px 0 0;
     font-size: 16.5px;
@@ -278,6 +311,12 @@
     -webkit-line-clamp: 3;
     -webkit-box-orient: vertical;
     overflow: hidden;
+  }
+  .card-head .card-title {
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: 0;
+    -webkit-line-clamp: 4;
   }
 
   .price-row {
@@ -702,6 +741,20 @@ const SITE_CONFIG = {
     return '<span class="unknown">확인 필요</span>';
   }
 
+  function thumbHtml(d) {
+    var fallback = '<span class="thumb-fallback" aria-hidden="true">🛍️</span>';
+    if (!d.image) {
+      return '<div class="thumb is-empty">' + fallback + "</div>";
+    }
+    return (
+      '<div class="thumb">' +
+        '<img src="' + esc(d.image) + '" alt="" loading="lazy" decoding="async" ' +
+        'referrerpolicy="no-referrer" onerror="this.style.display=&quot;none&quot;">' +
+        fallback +
+      "</div>"
+    );
+  }
+
   function cardHtml(d) {
     var st = statusOf(d);
     var offClass = st === "active" ? "" : " is-off";
@@ -720,7 +773,10 @@ const SITE_CONFIG = {
     return (
       '<article class="card' + offClass + '" data-id="' + esc(d.id) + '">' +
         '<div class="badges">' + badgesHtml(d) + "</div>" +
-        '<h2 class="card-title">' + esc(d.title) + "</h2>" +
+        '<div class="card-head">' +
+          thumbHtml(d) +
+          '<h2 class="card-title">' + esc(d.title) + "</h2>" +
+        "</div>" +
         '<div class="price-row">' +
           '<div class="price-now"><span class="lbl">현재가</span><strong>' + fmtWon(d.price) + "</strong></div>" +
           '<div class="price-low"><span class="lbl">역대최저가</span>' + lowestHtml(d) + "</div>" +
