@@ -1,7 +1,17 @@
 {
-  "updated_at": "2026-12-29T22:50:30+09:00",
-  "count": 32,
+  "updated_at": "2026-12-29T22:53:34+09:00",
+  "count": 34,
   "items": {
+    "https://dudeoji.com/products/p1q1qqub": {
+      "url": "https://dudeoji.com/products/p1q1qqub",
+      "image": "https://thumb.dudeoji.com/thumbcrop/cover/1784007/a1a0302923535882-86-11-315-694.webp",
+      "ts": "2026-12-29T22:53:34+09:00"
+    },
+    "https://dudeoji.com/products/pa9jq5t": {
+      "url": "https://dudeoji.com/products/pa9jq5t",
+      "image": "https://thumb.dudeoji.com/thumbcrop/cover/1784009/9b4ec4dcde7f268a-0-4-723-707.webp",
+      "ts": "2026-12-29T22:53:34+09:00"
+    },
     "https://www.hotdeals.kr/deals/DasajaHotDeal/6390221": {
       "url": "https://dasaja.co.kr/saja_korea/639022",
       "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_29%2Fd7219f9f2c2643ef9d665e2ca7b64bce.jpg&w=384&q=75",
