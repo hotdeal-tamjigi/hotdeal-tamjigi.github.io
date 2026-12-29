@@ -24,7 +24,7 @@
       "used": 5
     }
   ],
-  "count": 30,
+  "count": 29,
   "deals": [
     {
       "id": "hd_3ffe1565",
@@ -411,7 +411,7 @@
       "discount_pct": null,
       "mall": null,
       "store_badge": "기타 쇼핑몰",
-      "category": "기타",
+      "category": "식품",
       "is_lowest_ever": false,
       "lowest_price": null,
       "lowest_basis": null,
@@ -634,27 +634,30 @@
       "image": "https://thumb.dudeoji.com/image/11/1783958/dc31085c82603bb2.webp",
       "posted_at": "2026-12-29T22:29:16+09:00",
       "is_jachi": false
+    }
+  ],
+  "posted_exclude": [
+    {
+      "label": "꼬깔콘 롯데제과 군옥수수맛 67g 15개",
+      "keywords": [
+        "꼬깔콘",
+        "군옥수수"
+      ],
+      "price": 12090
     },
     {
-      "id": "hd_0f575b44",
-      "title": "꼬깔콘 롯데제과 군옥수수맛, 67g, 15개",
-      "price": 12090,
-      "discount_pct": null,
-      "mall": "쿠팡",
-      "store_badge": "쿠팡",
-      "category": "식품",
-      "is_lowest_ever": true,
-      "lowest_price": 12090,
-      "lowest_basis": "핫딜 두더지 기록상 최저",
-      "price_context": "기록상 최저",
-      "status": "active",
-      "source_name": "시티 핫딜",
-      "platform": "핫딜알림",
-      "url": "https://www.city.kr/ln/43730050",
-      "detail_url": "https://www.hotdeals.kr/deals/CityHotdeal/43730050",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_29%2Fe6de9ad8d37f426a85847d6e3ce07897.png&w=384&q=75",
-      "posted_at": "2026-12-29T21:48:38+09:00",
-      "is_jachi": false
+      "label": "바이오하자드 RE:4",
+      "keywords": [
+        "바이오하자드"
+      ],
+      "price": 10800
+    },
+    {
+      "label": "프레시웰 생수",
+      "keywords": [
+        "프레시웰"
+      ],
+      "price": 9900
     }
   ]
 }

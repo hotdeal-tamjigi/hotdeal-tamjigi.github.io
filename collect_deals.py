@@ -55,6 +55,16 @@ MIN_DEALS_OK = 5            # 이보다 적으면 실패로 보고 기존 파일
 CACHE_PATH = SITE_DIR / "image_cache.json"
 MAX_CACHE_ITEMS = 600
 
+# 이미 @hotdeal_tamjigi Threads에 게시한 딜 목록 — 사이트/수집기에서 제외
+POSTED_EXCLUDE_PATH = SITE_DIR / "posted_exclude.json"
+
+# 🔥 미친특가 기준 (index.html의 isCrazy()와 동일하게 유지)
+CRAZY_LOWEST_MAX_PRICE = 30000      # 역대최저 + 3만원 이하
+CRAZY_DISCOUNT_PCT = 45             # 할인 45% 이상 + 5만원 이하
+CRAZY_DISCOUNT_MAX_PRICE = 50000
+CRAZY_CHEAP_MAX_PRICE = 10000       # 1만원 이하 + 자취·생필품/식품
+CRAZY_CHEAP_CATS = ("자취·생필품", "식품")
+
 FEEDS = [
     {
         "id": "hotdeals",
@@ -178,6 +188,7 @@ KEYWORD_CATEGORY = [
         "생막창", "삼겹", "목살", "갈비", "돈까스", "튀김", "누룽지", "시리얼",
         "푸룬", "찌개", "삼계탕", "순대국", "냉동", "아르기닌",
         "첵스초코", "켈로그", "콘푸레이크", "오레오", "아이스크림", "빙과",
+        "닭볶음", "절단육", "닭정육", "훈제", "생수", "탄산수",
     ]),
 ]
 
@@ -412,6 +423,69 @@ def detect_status(title: str) -> str:
             # '종료'/'마감' 이 제목에 있으면 종료된 딜로 본다 (원문 표기 기준)
             return "ended"
     return "active"
+
+
+def _norm_match_text(s: str | None) -> str:
+    return re.sub(r"\s+", "", str(s or "")).lower()
+
+
+def load_posted_exclude() -> list[dict]:
+    """Threads 기게시 제외 목록(posted_exclude.json)을 읽는다. 없거나 깨지면 빈 목록."""
+    if not POSTED_EXCLUDE_PATH.exists():
+        return []
+    try:
+        raw = json.loads(POSTED_EXCLUDE_PATH.read_text(encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        print(f"  ! {POSTED_EXCLUDE_PATH.name} 읽기 실패(무시): {e}", file=sys.stderr)
+        return []
+    items = raw.get("items") if isinstance(raw, dict) else raw
+    if not isinstance(items, list):
+        return []
+    rules: list[dict] = []
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        kws = it.get("keywords") or []
+        if isinstance(kws, str):
+            kws = [kws]
+        kws = [str(k) for k in kws if str(k).strip()]
+        if not kws:
+            continue
+        price = it.get("price")
+        try:
+            price = int(price) if price is not None and str(price).strip() != "" else None
+        except (TypeError, ValueError):
+            price = None
+        rules.append({"label": it.get("label") or " ".join(kws), "keywords": kws, "price": price})
+    return rules
+
+
+def is_posted_excluded(deal: dict, rules: list[dict]) -> bool:
+    """키워드가 모두 제목에 있고 가격이 일치(규칙에 가격이 있으면)하면 기게시 딜로 본다."""
+    title = _norm_match_text(deal.get("title"))
+    for r in rules:
+        if not all(_norm_match_text(k) in title for k in r["keywords"]):
+            continue
+        rp = r.get("price")
+        if rp is not None and int(deal.get("price") or 0) != rp:
+            continue
+        return True
+    return False
+
+
+def is_crazy_deal(d: dict) -> bool:
+    """🔥 미친특가(스크롤 멈추는 초특가) 판정."""
+    price = int(d.get("price") or 0)
+    disc = d.get("discount_pct")
+    disc = float(disc) if disc is not None else -1.0
+    cat = d.get("category")
+    if price <= 0:
+        return False
+    return (
+        (bool(d.get("is_lowest_ever")) and price <= CRAZY_LOWEST_MAX_PRICE)
+        or (disc >= CRAZY_DISCOUNT_PCT and price <= CRAZY_DISCOUNT_MAX_PRICE)
+        or (price <= CRAZY_CHEAP_MAX_PRICE and cat in CRAZY_CHEAP_CATS)
+    )
 
 
 def product_key(title: str) -> str:
@@ -781,12 +855,18 @@ def select_deals(cands: list[dict], max_deals: int = MAX_DEALS) -> list[dict]:
         picked_ids.add(id(d))
         return True
 
-    # 1) 원문이 '역대 최저'로 검증한 딜은 먼저 확보
+    # 1) 원문이 '역대 최저'로 검증한 딜과 🔥 미친특가(초특가)는 먼저 확보
+    #    (미친특가 → 역대최저 → 최신순)
     for cat in CATEGORIES:
-        for d in list(by_cat[cat]):
-            if d.get("is_lowest_ever") and len(selected) < max_deals:
-                if try_add(d):
-                    by_cat[cat].remove(d)
+        priority = sorted(
+            (d for d in by_cat[cat] if d.get("is_lowest_ever") or is_crazy_deal(d)),
+            key=lambda x: (0 if is_crazy_deal(x) else 1, 0 if x.get("is_lowest_ever") else 1, -x["_posted"].timestamp()),
+        )
+        for d in priority:
+            if len(selected) >= max_deals:
+                break
+            if try_add(d):
+                by_cat[cat].remove(d)
 
     # 2) 카테고리 쿼터 순환 선택
     while len(selected) < max_deals:
@@ -862,6 +942,13 @@ def build_dataset(write_cache: bool = True) -> dict:
         fresh = [d for d in merged if d["_posted"] >= cutoff]
     fresh = [d for d in fresh if d["status"] != "ended"]
     fresh.sort(key=lambda x: x["_posted"], reverse=True)
+
+    # 2.5) 이미 Threads에 게시한 딜은 제외 (posted_exclude.json)
+    posted_rules = load_posted_exclude()
+    excluded = [d for d in fresh if is_posted_excluded(d, posted_rules)]
+    if excluded:
+        print("  · Threads 기게시 제외: " + ", ".join(d["title"][:40] for d in excluded))
+    fresh = [d for d in fresh if not is_posted_excluded(d, posted_rules)]
 
     # 3) 선별
     picked = select_deals(fresh, MAX_DEALS)
@@ -961,6 +1048,7 @@ def build_dataset(write_cache: bool = True) -> dict:
         "updated_at_utc": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "disclosure": "이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.",
         "sources": source_meta,
+        "posted_exclude": posted_rules,
         "count": len(deals),
         "deals": deals,
     }

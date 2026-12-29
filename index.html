@@ -152,11 +152,49 @@
     position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
     font-size: 15px; opacity: .45; pointer-events: none;
   }
+  .quick-chips {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 10px 0 2px;
+    margin: 0 -16px;
+    padding-left: 16px; padding-right: 16px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .quick-chips::-webkit-scrollbar { display: none; }
+  .chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 9px 13px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .chip .cnt { font-size: 11.5px; font-weight: 800; opacity: .55; }
+  .chip.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .chip.active .cnt { opacity: .75; }
+  .chip-fire { border-color: #ffd0c7; background: #fff6f4; color: var(--accent-ink); }
+  .chip-fire.active {
+    background: linear-gradient(90deg, #ff3b30, #ff7a00);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(255, 80, 20, 0.28);
+  }
   .cat-tabs {
     display: flex;
     gap: 6px;
     overflow-x: auto;
-    padding: 10px 0 8px;
+    padding: 8px 0 8px;
     margin: 0 -16px;
     padding-left: 16px; padding-right: 16px;
     scrollbar-width: none;
@@ -267,6 +305,7 @@
   .badge-special { background: var(--accent-soft); color: var(--accent-ink); }
   .badge-lowest { background: var(--gold-bg); color: var(--gold-ink); border: 1px solid #efd066; }
   .badge-jachi { background: #eefaf1; color: #176c3c; border: 1px solid #bfe6cc; font-weight: 800; }
+  .badge-fire { background: linear-gradient(90deg, #ff3b30, #ff7a00); color: #fff; box-shadow: 0 2px 6px rgba(255, 80, 20, 0.25); }
   .badge-status { background: #e2e5ea; color: #363c46; }
 
   .card-head {
@@ -519,11 +558,13 @@
       <input id="searchInput" type="search" inputmode="search" autocomplete="off"
              placeholder="상품명 · 쇼핑몰 · 출처 검색">
     </div>
+    <div class="quick-chips" id="quickChips" role="tablist" aria-label="빠른 필터"></div>
     <div class="cat-tabs" id="catTabs" role="tablist" aria-label="카테고리"></div>
     <div class="sub-controls">
       <div class="sort-wrap">
         <label class="sr-only" for="sortSelect">정렬</label>
         <select id="sortSelect">
+          <option value="hot">🔥 미친특가순</option>
           <option value="latest">최신순</option>
           <option value="discount">할인·가격순</option>
           <option value="lowest">역대최저 우선</option>
@@ -539,14 +580,15 @@
 
 <main>
   <div class="list-head">
-    <span><strong id="listCount">0</strong>개 핫딜</span>
+    <span><strong id="listCount">0</strong><span id="listLabel">개 핫딜</span></span>
     <span id="listUpdated"></span>
   </div>
   <section class="deal-list" id="dealList" aria-live="polite"></section>
   <div class="empty" id="emptyState" hidden>
-    <strong>조건에 맞는 핫딜이 없어요</strong>
-    검색어나 필터를 바꿔 보세요.
+    <strong id="emptyTitle">조건에 맞는 핫딜이 없어요</strong>
+    <span id="emptyDesc">검색어나 필터를 바꿔 보세요.</span>
     <br>
+    <button type="button" id="showAllDeals" hidden>전체 핫딜 보기</button>
     <button type="button" id="resetFilters">필터 초기화</button>
   </div>
   <button type="button" class="load-more" id="loadMore" hidden>더 보기</button>
@@ -594,11 +636,26 @@ const SITE_CONFIG = {
   var CATEGORIES = ["전체", "자취·생필품", "식품", "디지털·가전", "패션·뷰티", "기타"];
   var PAGE_SIZE = 12;
 
+  var QUICK_FILTERS = [
+    { key: "crazy", label: "🔥 미친특가만" },
+    { key: "under10k", label: "1만원 이하" },
+    { key: "all", label: "전체 보기" }
+  ];
+
+  /* 이미 @hotdeal_tamjigi Threads에 게시한 딜 — data.js 의 posted_exclude 와 합쳐서 제외.
+     (data.js가 아직 갱신 안 됐을 때를 대비한 기본값. 새로 올린 딜은 posted_exclude.json에 추가) */
+  var DEFAULT_POSTED_EXCLUDE = [
+    { label: "꼬깔콘 롯데제과 군옥수수맛 67g 15개", keywords: ["꼬깔콘", "군옥수수"], price: 12090 },
+    { label: "바이오하자드 RE:4", keywords: ["바이오하자드"], price: 10800 },
+    { label: "프레시웰 생수", keywords: ["프레시웰"], price: 9900 }
+  ];
+
   var state = {
     deals: [],
     updatedAt: null,
     category: "전체",
-    sort: "latest",
+    quick: "crazy",
+    sort: "hot",
     query: "",
     hideSoldout: false,
     limit: PAGE_SIZE
@@ -675,6 +732,68 @@ const SITE_CONFIG = {
   function statusOf(deal) {
     return deal.status === "soldout" || deal.status === "ended" ? deal.status : "active";
   }
+
+  /* ── 🔥 미친특가 판정 · 점수 ─────────────────────────────
+     a) 역대최저 + 3만원 이하
+     b) 할인 45% 이상 + 5만원 이하
+     c) 1만원 이하 + 자취·생필품/식품
+     비싼 딜(10만원 이상)은 항상 뒤로. collect_deals.py의 is_crazy_deal()과 동일 기준. */
+  function isCheapEssential(d) {
+    var p = Number(d.price) || 0;
+    return p > 0 && p <= 10000 && (d.category === "자취·생필품" || d.category === "식품");
+  }
+  function isBigDiscount(d) {
+    var p = Number(d.price) || 0;
+    var disc = d.discount_pct == null ? -1 : Number(d.discount_pct);
+    return p > 0 && p <= 50000 && disc >= 45;
+  }
+  function isLowestCheap(d) {
+    var p = Number(d.price) || 0;
+    return p > 0 && p <= 30000 && !!d.is_lowest_ever;
+  }
+  function isCrazy(d) {
+    return isCheapEssential(d) || isBigDiscount(d) || isLowestCheap(d);
+  }
+  function crazyScore(d) {
+    var price = Number(d.price) || 0;
+    var disc = d.discount_pct == null ? 0 : Number(d.discount_pct);
+    if (price <= 0) return -1000;
+    var s = 0;
+    if (isCheapEssential(d)) s += 1000 + (10000 - price) * 0.01;
+    if (isBigDiscount(d)) s += 1000 + Math.min(disc, 90) * 2;
+    if (isLowestCheap(d)) s += 1000 + (30000 - price) * 0.01;
+    if (s > 0) return s - price / 2000;   // 미친특가끼리는 더 싼 게 위로
+    var base = Math.min(disc, 100) * 5 + (d.is_lowest_ever ? 120 : 0);
+    base -= Math.min(price / 20000, 40);
+    if (price >= 100000) base -= 500;       // 10만원 이상 고가 딜은 아래로
+    return base;
+  }
+
+  function _normKey(s) {
+    return String(s == null ? "" : s).toLowerCase().replace(/\s+/g, "");
+  }
+  function isPostedExcluded(deal, rules) {
+    var title = _normKey(deal.title);
+    for (var i = 0; i < rules.length; i++) {
+      var r = rules[i] || {};
+      var kws = Array.isArray(r.keywords) ? r.keywords : [];
+      if (!kws.length) continue;
+      var allHit = true;
+      for (var j = 0; j < kws.length; j++) {
+        if (title.indexOf(_normKey(kws[j])) === -1) { allHit = false; break; }
+      }
+      if (!allHit) continue;
+      if (r.price != null && r.price !== "" && Number(r.price) !== Number(deal.price)) continue;
+      return true;
+    }
+    return false;
+  }
+
+  function matchesQuick(d) {
+    if (state.quick === "crazy") return isCrazy(d);
+    if (state.quick === "under10k") return Number(d.price) > 0 && Number(d.price) <= 10000;
+    return true;
+  }
   function matchesQuery(deal, q) {
     if (!q) return true;
     var hay = [
@@ -686,6 +805,11 @@ const SITE_CONFIG = {
     });
   }
   var SORTERS = {
+    hot: function (a, b) {
+      var diff = b._score - a._score;
+      if (Math.abs(diff) > 1e-9) return diff;
+      return b._ts - a._ts;
+    },
     latest: function (a, b) { return b._ts - a._ts; },
     discount: function (a, b) {
       var ad = a.discount_pct == null ? -1 : Number(a.discount_pct);
@@ -702,10 +826,11 @@ const SITE_CONFIG = {
   function filteredDeals() {
     var q = state.query.trim();
     return state.deals.filter(function (d) {
+      if (!matchesQuick(d)) return false;
       if (state.category !== "전체" && d.category !== state.category) return false;
       if (state.hideSoldout && statusOf(d) !== "active") return false;
       return matchesQuery(d, q);
-    }).sort(SORTERS[state.sort] || SORTERS.latest);
+    }).sort(SORTERS[state.sort] || SORTERS.hot);
   }
 
   /* ── 렌더링 ────────────────────────────────────────────── */
@@ -719,6 +844,7 @@ const SITE_CONFIG = {
     var out = [];
     var storeText = d.store_badge || (d.mall === "쿠팡" ? "쿠팡" : d.mall === "무신사" ? "무신사" : "기타 쇼핑몰");
     out.push('<span class="badge ' + storeClass(storeText) + '">' + esc(storeText) + "</span>");
+    if (isCrazy(d)) out.push('<span class="badge badge-fire">🔥 미친특가</span>');
 
     if (d.discount_pct != null) {
       out.push('<span class="badge badge-discount">' + esc(d.discount_pct) + "% 할인</span>");
@@ -791,11 +917,28 @@ const SITE_CONFIG = {
     );
   }
 
+  function renderQuickChips() {
+    var el = $("#quickChips");
+    var counts = { crazy: 0, under10k: 0, all: state.deals.length };
+    state.deals.forEach(function (d) {
+      if (isCrazy(d)) counts.crazy += 1;
+      if (Number(d.price) > 0 && Number(d.price) <= 10000) counts.under10k += 1;
+    });
+    el.innerHTML = QUICK_FILTERS.map(function (q) {
+      var active = state.quick === q.key;
+      var cls = "chip" + (q.key === "crazy" ? " chip-fire" : "") + (active ? " active" : "");
+      return '<button type="button" class="' + cls + '" role="tab" aria-selected="' +
+        (active ? "true" : "false") + '" data-quick="' + q.key + '">' +
+        esc(q.label) + '<span class="cnt">' + counts[q.key] + "</span></button>";
+    }).join("");
+  }
+
   function renderTabs() {
     var tabs = $("#catTabs");
-    var counts = { "전체": state.deals.length };
+    var base = state.deals.filter(matchesQuick);
+    var counts = { "전체": base.length };
     CATEGORIES.slice(1).forEach(function (c) { counts[c] = 0; });
-    state.deals.forEach(function (d) {
+    base.forEach(function (d) {
       if (counts[d.category] == null) counts[d.category] = 0;
       counts[d.category] += 1;
     });
@@ -813,7 +956,19 @@ const SITE_CONFIG = {
     var listEl = $("#dealList");
     listEl.innerHTML = visible.map(cardHtml).join("");
     $("#listCount").textContent = list.length;
+    var labels = { crazy: "개 미친특가 🔥", under10k: "개 1만원 이하", all: "개 핫딜" };
+    $("#listLabel").textContent = labels[state.quick] || "개 핫딜";
     $("#emptyState").hidden = list.length !== 0;
+    if (list.length === 0) {
+      if (state.quick === "crazy" && !state.query.trim() && state.category === "전체") {
+        $("#emptyTitle").textContent = "지금은 미친특가가 없어요";
+        $("#emptyDesc").textContent = "전체 핫딜을 보거나 잠시 후 다시 확인해 주세요.";
+      } else {
+        $("#emptyTitle").textContent = "조건에 맞는 핫딜이 없어요";
+        $("#emptyDesc").textContent = "검색어나 필터를 바꿔 보세요.";
+      }
+      $("#showAllDeals").hidden = !(state.quick !== "all" && state.deals.length > 0);
+    }
     var more = $("#loadMore");
     if (visible.length < list.length) {
       more.hidden = false;
@@ -829,7 +984,8 @@ const SITE_CONFIG = {
     $("#listUpdated").textContent = updates ? updates + " 기준" : "";
     var coupang = state.deals.filter(function (d) { return d.mall === "쿠팡"; }).length;
     var low = state.deals.filter(function (d) { return d.is_lowest_ever; }).length;
-    $("#statusCount").textContent = state.deals.length + "개 핫딜 · 역대최저 " + low + " · 쿠팡 " + coupang;
+    var crazy = state.deals.filter(isCrazy).length;
+    $("#statusCount").textContent = state.deals.length + "개 핫딜 · 🔥 미친특가 " + crazy + " · 역대최저 " + low + " · 쿠팡 " + coupang;
   }
 
   /* ── 토스트 & 복사 ─────────────────────────────────────── */
@@ -872,6 +1028,26 @@ const SITE_CONFIG = {
 
   /* ── 이벤트 ────────────────────────────────────────────── */
   function bindEvents() {
+    $("#quickChips").addEventListener("click", function (ev) {
+      var btn = ev.target.closest("[data-quick]");
+      if (!btn) return;
+      state.quick = btn.getAttribute("data-quick");
+      state.limit = PAGE_SIZE;
+      renderQuickChips();
+      renderTabs();
+      render();
+    });
+    $("#showAllDeals").addEventListener("click", function () {
+      state.quick = "all";
+      state.category = "전체";
+      state.query = "";
+      $("#searchInput").value = "";
+      state.limit = PAGE_SIZE;
+      renderQuickChips();
+      renderTabs();
+      render();
+    });
+
     $("#catTabs").addEventListener("click", function (ev) {
       var btn = ev.target.closest("[data-cat]");
       if (!btn) return;
@@ -906,13 +1082,15 @@ const SITE_CONFIG = {
 
     $("#resetFilters").addEventListener("click", function () {
       state.category = "전체";
+      state.quick = "crazy";
       state.query = "";
-      state.sort = "latest";
+      state.sort = "hot";
       state.hideSoldout = false;
       state.limit = PAGE_SIZE;
       $("#searchInput").value = "";
-      $("#sortSelect").value = "latest";
+      $("#sortSelect").value = "hot";
       $("#hideSoldout").checked = false;
+      renderQuickChips();
       renderTabs();
       render();
     });
@@ -947,17 +1125,22 @@ const SITE_CONFIG = {
       $("#dealList").innerHTML = '<div class="empty"><strong>핫딜 데이터를 불러오지 못했어요</strong>잠시 후 새로고침해 주세요.</div>';
       return;
     }
-    state.deals = raw.deals.map(function (d) {
+    var excludeRules = DEFAULT_POSTED_EXCLUDE.concat(Array.isArray(raw.posted_exclude) ? raw.posted_exclude : []);
+    state.deals = raw.deals.filter(function (d) {
+      return !isPostedExcluded(d, excludeRules);
+    }).map(function (d) {
       var copy = Object.assign({}, d);
       copy._ts = new Date(d.posted_at).getTime() || 0;
       copy.discount_pct = d.discount_pct == null ? null : Number(d.discount_pct);
       copy.is_lowest_ever = !!d.is_lowest_ever;
       copy.category = d.category || "기타";
       copy.status = statusOf(d);
+      copy._score = crazyScore(copy);
       return copy;
     });
     state.updatedAt = raw.updated_at || null;
     renderHeaderStatus();
+    renderQuickChips();
     renderTabs();
     bindEvents();
     render();
