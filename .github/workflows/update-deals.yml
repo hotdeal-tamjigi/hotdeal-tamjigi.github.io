@@ -1,0 +1,42 @@
+name: Update hot deals
+
+on:
+  schedule:
+    # 30분마다 갱신 (UTC 기준 cron, KST와 무관하게 동일 간격)
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-deals
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Collect deals (public RSS, polite requests)
+        run: python3 collect_deals.py
+
+      - name: Commit updated deals.json / data.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add deals.json data.js
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore: update hot deals ($(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M KST'))"
+          git push
