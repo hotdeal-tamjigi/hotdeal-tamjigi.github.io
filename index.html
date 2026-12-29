@@ -433,6 +433,8 @@
   .btn-primary:hover { background: #23272e; }
   .btn-copy { background: #fff; color: var(--ink); border-color: var(--line); }
   .btn-copy:hover { background: #f7f8fa; }
+  /* 스레드 공유 문구 복사 버튼은 운영자 전용 (?admin=1 일 때만 표시) */
+  html:not(.is-admin) .btn-copy { display: none; }
   .btn-copy.copied { background: #e8f7ee; border-color: #b7e3c8; color: #146c3a; }
 
   .load-more {
@@ -649,6 +651,9 @@ const SITE_CONFIG = {
     { label: "바이오하자드 RE:4", keywords: ["바이오하자드"], price: 10800 },
     { label: "프레시웰 생수", keywords: ["프레시웰"], price: 9900 }
   ];
+
+  var isAdmin = /[?&]admin=1(&|$)/.test(window.location.search);
+  if (isAdmin) document.documentElement.classList.add("is-admin");
 
   var state = {
     deals: [],
@@ -911,7 +916,8 @@ const SITE_CONFIG = {
         '<div class="meta-row">' + meta.join("") + ctx + "</div>" +
         '<div class="actions">' +
           '<a class="btn btn-primary" href="' + esc(d.url) + '" target="_blank" rel="noopener nofollow">딜 보러가기 ↗</a>' +
-          '<button type="button" class="btn btn-copy" data-copy-id="' + esc(d.id) + '">스레드 공유 문구 복사</button>' +
+          (isAdmin ? '<button type="button" class="btn btn-copy" data-copy-id="' + esc(d.id) + '">스레드 공유 문구 복사</button>' : "") +
+        "</div>" +
         "</div>" +
       "</article>"
     );
