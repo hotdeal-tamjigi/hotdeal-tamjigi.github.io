@@ -1,7 +1,147 @@
 {
-  "updated_at": "2026-12-31T23:51:07+09:00",
+  "updated_at": "2027-01-01T00:46:04+09:00",
   "count": 600,
   "items": {
+    "https://www.hotdeals.kr/deals/TheqooDeal/4447704468": {
+      "url": "https://theqoo.net/theqdeal/4447704468",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Ftheqoo.net%2Fm.layouts%2FflatLayout%2Fimages%2Ftheqoo_logo.png&w=384&q=75",
+      "ts": "2027-01-01T00:46:04+09:00"
+    },
+    "https://www.hotdeals.kr/deals/FmKoreaHotDeal/10708336027": {
+      "url": "https://www.fmkorea.com/10708336027",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2027_01_01%2Fc4ccefb35de84d59a634a2da6f2e2aa3.webp&w=384&q=75",
+      "ts": "2027-01-01T00:46:02+09:00"
+    },
+    "https://www.hotdeals.kr/deals/DasajaHotDeal/373972": {
+      "url": "https://dasaja.co.kr/saja_ali/37397",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2027_01_01%2F345c836af04f4611808f7d502855d0ed.jpg&w=384&q=75",
+      "ts": "2027-01-01T00:45:59+09:00"
+    },
+    "https://dudeoji.com/products/p1ywh0o6": {
+      "url": "https://dudeoji.com/products/p1ywh0o6",
+      "image": "https://thumb.dudeoji.com/thumbcrop/cover/1794328/06d54d26c1be9f68-312-168-576-877.webp",
+      "ts": "2027-01-01T00:45:59+09:00"
+    },
+    "https://www.hotdeals.kr/deals/DasajaHotDeal/6404951": {
+      "url": "https://dasaja.co.kr/saja_korea/640495",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2027_01_01%2Feb5e2c803a8b4868bf7e4a6b4f66f93b.jpg&w=384&q=75",
+      "ts": "2027-01-01T00:45:57+09:00"
+    },
+    "https://www.hotdeals.kr/deals/DasajaHotDeal/6404961": {
+      "url": "https://dasaja.co.kr/saja_korea/640496",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2027_01_01%2F98b5cb3e81d6469084e3054cc19e3757.webp&w=384&q=75",
+      "ts": "2027-01-01T00:45:55+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384873": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384873",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1499235594644709.jpg&w=384&q=75",
+      "ts": "2027-01-01T00:45:53+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384875": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384875",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1379123533561340.png&w=384&q=75",
+      "ts": "2027-01-01T00:45:51+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384876": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384876",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1208497784599880.jpg&w=384&q=75",
+      "ts": "2027-01-01T00:45:49+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384878": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384878",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1205052649494483.png&w=384&q=75",
+      "ts": "2027-01-01T00:45:47+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384874": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384874",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1537185108524456.jpg&w=384&q=75",
+      "ts": "2027-01-01T00:45:45+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384877": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384877",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1080661786713888.png&w=384&q=75",
+      "ts": "2027-01-01T00:45:43+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384882": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384882",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1404853723416099.png&w=384&q=75",
+      "ts": "2027-01-01T00:45:40+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384879": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384879",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1964654477865109.jpg&w=384&q=75",
+      "ts": "2027-01-01T00:45:38+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384881": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384881",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1800004359582243.jpg&w=384&q=75",
+      "ts": "2027-01-01T00:45:35+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384880": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384880",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1538515460028996.png&w=384&q=75",
+      "ts": "2027-01-01T00:45:33+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384885": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384885",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1022169974406226.png&w=384&q=75",
+      "ts": "2027-01-01T00:45:31+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384883": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384883",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1015984286419091.jpg&w=384&q=75",
+      "ts": "2027-01-01T00:45:29+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384890": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384890",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1580322201013867.png&w=384&q=75",
+      "ts": "2027-01-01T00:45:27+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384887": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384887",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1616956215648532.jpg&w=384&q=75",
+      "ts": "2027-01-01T00:45:25+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384886": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384886",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1837482072584030.jpg&w=384&q=75",
+      "ts": "2027-01-01T00:45:23+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384888": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384888",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1223855464938859.png&w=384&q=75",
+      "ts": "2027-01-01T00:45:21+09:00"
+    },
+    "https://www.hotdeals.kr/deals/InvenHotDeal/384889": {
+      "url": "https://party.inven.co.kr/hotdeal/view/384889",
+      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2027%2F01%2F01%2Fdata%2Fthumb%2Fn1738859179814881.png&w=384&q=75",
+      "ts": "2027-01-01T00:45:19+09:00"
+    },
+    "https://dudeoji.com/products/pq8xep": {
+      "url": "https://dudeoji.com/products/pq8xep",
+      "image": "https://thumb.dudeoji.com/image/15/1794498/998f2ee60b80cb45.jpg",
+      "ts": "2027-01-01T00:45:17+09:00"
+    },
+    "https://dudeoji.com/products/pkoff6l": {
+      "url": "https://dudeoji.com/products/pkoff6l",
+      "image": "https://thumb.dudeoji.com/image/15/1794497/68ef63eeb88e2fd1.png",
+      "ts": "2027-01-01T00:45:17+09:00"
+    },
+    "https://dudeoji.com/products/p1czpd3q": {
+      "url": "https://dudeoji.com/products/p1czpd3q",
+      "image": "https://thumb.dudeoji.com/image/15/1794501/09c9b3287d659770.jpg",
+      "ts": "2027-01-01T00:45:17+09:00"
+    },
+    "https://dudeoji.com/products/pf9psmk": {
+      "url": "https://dudeoji.com/products/pf9psmk",
+      "image": "https://thumb.dudeoji.com/image/15/1794499/4ea88ecb1f8312f8.png",
+      "ts": "2027-01-01T00:45:17+09:00"
+    },
+    "https://dudeoji.com/products/p12kkts9": {
+      "url": "https://dudeoji.com/products/p12kkts9",
+      "image": "https://thumb.dudeoji.com/image/11/1794495/3e565fe8fc913ec7.webp",
+      "ts": "2027-01-01T00:45:17+09:00"
+    },
     "https://www.hotdeals.kr/deals/DomesticPpomppu/759902": {
       "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&page=1&divpage=120&no=759902",
       "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_31%2F55f17494bbf0431c8a5c3e5346088369.jpg&w=384&q=75",
@@ -2861,146 +3001,6 @@
       "url": "https://dudeoji.com/products/p1lcon9w",
       "image": "https://thumb.dudeoji.com/image/17/1789031/20f9b6b618c58c46.jpg",
       "ts": "2026-12-31T00:47:03+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/377192": {
-      "url": "https://party.inven.co.kr/hotdeal/view/377192",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F31%2Fdata%2Fthumb%2Fn1836598217182231.jpg&w=384&q=75",
-      "ts": "2026-12-31T00:47:01+09:00"
-    },
-    "https://www.hotdeals.kr/deals/DasajaHotDeal/6398381": {
-      "url": "https://dasaja.co.kr/saja_korea/639838",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_31%2F07260e83deff41fa83441650003f104c.jpg&w=384&q=75",
-      "ts": "2026-12-31T00:46:59+09:00"
-    },
-    "https://www.hotdeals.kr/deals/DasajaHotDeal/6398391": {
-      "url": "https://dasaja.co.kr/saja_korea/639839",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fdasaja.co.kr%2Ffiles%2Fmall_logo%2FNAVER_sq.png&w=384&q=75",
-      "ts": "2026-12-31T00:46:57+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/377193": {
-      "url": "https://party.inven.co.kr/hotdeal/view/377193",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F31%2Fdata%2Fthumb%2Fn1263926801771914.png&w=384&q=75",
-      "ts": "2026-12-31T00:46:55+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/377197": {
-      "url": "https://party.inven.co.kr/hotdeal/view/377197",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F31%2Fdata%2Fthumb%2Fn1430155546305235.jpg&w=384&q=75",
-      "ts": "2026-12-31T00:46:53+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/377196": {
-      "url": "https://party.inven.co.kr/hotdeal/view/377196",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F31%2Fdata%2Fthumb%2Fn1153596858813149.png&w=384&q=75",
-      "ts": "2026-12-31T00:46:51+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/377195": {
-      "url": "https://party.inven.co.kr/hotdeal/view/377195",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F31%2Fdata%2Fthumb%2Fn1245494131065144.jpg&w=384&q=75",
-      "ts": "2026-12-31T00:46:48+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/377201": {
-      "url": "https://party.inven.co.kr/hotdeal/view/377201",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F31%2Fdata%2Fthumb%2Fn1675342938216230.jpg&w=384&q=75",
-      "ts": "2026-12-31T00:46:46+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/377202": {
-      "url": "https://party.inven.co.kr/hotdeal/view/377202",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F31%2Fdata%2Fthumb%2Fn1587453929804494.png&w=384&q=75",
-      "ts": "2026-12-31T00:46:44+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/377203": {
-      "url": "https://party.inven.co.kr/hotdeal/view/377203",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F31%2Fdata%2Fthumb%2Fn1712954538758514.jpg&w=384&q=75",
-      "ts": "2026-12-31T00:46:42+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/377204": {
-      "url": "https://party.inven.co.kr/hotdeal/view/377204",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F31%2Fdata%2Fthumb%2Fn1708534143658141.jpg&w=384&q=75",
-      "ts": "2026-12-31T00:46:40+09:00"
-    },
-    "https://www.hotdeals.kr/deals/DasajaHotDeal/6398431": {
-      "url": "https://dasaja.co.kr/saja_korea/639843",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_31%2Fbe63d4c6f5214e298de27dc6eda8f855.jpg&w=384&q=75",
-      "ts": "2026-12-31T00:46:38+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/377205": {
-      "url": "https://party.inven.co.kr/hotdeal/view/377205",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F31%2Fdata%2Fthumb%2Fn1690449780589784.png&w=384&q=75",
-      "ts": "2026-12-31T00:46:37+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/377206": {
-      "url": "https://party.inven.co.kr/hotdeal/view/377206",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F31%2Fdata%2Fthumb%2Fn1318868554706610.jpg&w=384&q=75",
-      "ts": "2026-12-31T00:46:35+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/377208": {
-      "url": "https://party.inven.co.kr/hotdeal/view/377208",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F31%2Fdata%2Fthumb%2Fn1300470820076451.png&w=384&q=75",
-      "ts": "2026-12-31T00:46:32+09:00"
-    },
-    "https://www.hotdeals.kr/deals/FmKoreaHotDeal/10705351085": {
-      "url": "https://www.fmkorea.com/10705351085",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_31%2Faf644782dc24404f830ba1dea79fde75.jpg&w=384&q=75",
-      "ts": "2026-12-31T00:46:31+09:00"
-    },
-    "https://www.hotdeals.kr/deals/DomesticPpomppu/759782": {
-      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&page=1&divpage=120&no=759782",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_30%2Fab3a0115f3e5430aa05732bc9d4a16b1.jpg&w=384&q=75",
-      "ts": "2026-12-30T23:51:13+09:00"
-    },
-    "https://www.hotdeals.kr/deals/DomesticPpomppu/759783": {
-      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu&page=1&divpage=120&no=759783",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_30%2F743586d9b1e64ea39b8bfbf9207cf090.jpg&w=384&q=75",
-      "ts": "2026-12-30T23:51:10+09:00"
-    },
-    "https://www.hotdeals.kr/deals/AlliPpomppu/110349": {
-      "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ppomppu8&page=1&divpage=20&no=110349",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_30%2Fe6fb23fa39c9446fa8ec4df4303d0251.jpg&w=384&q=75",
-      "ts": "2026-12-30T23:51:08+09:00"
-    },
-    "https://www.hotdeals.kr/deals/CityHotdeal/43735762": {
-      "url": "https://www.city.kr/ln/43735762",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_30%2Ff420646490964be289bb9322c87a7f96.png&w=384&q=75",
-      "ts": "2026-12-30T23:51:06+09:00"
-    },
-    "https://www.hotdeals.kr/deals/TheqooDeal/4447043876": {
-      "url": "https://theqoo.net/theqdeal/4447043876",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Ftheqoo.net%2Fm.layouts%2FflatLayout%2Fimages%2Ftheqoo_logo.png&w=384&q=75",
-      "ts": "2026-12-30T23:51:03+09:00"
-    },
-    "https://www.hotdeals.kr/deals/CityHotdeal/43735838": {
-      "url": "https://www.city.kr/ln/43735838",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_30%2F2700a101d278489e9a816181ee1f47e7.png&w=384&q=75",
-      "ts": "2026-12-30T23:51:00+09:00"
-    },
-    "https://www.hotdeals.kr/deals/TheqooDeal/4447046637": {
-      "url": "https://theqoo.net/theqdeal/4447046637",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Ftheqoo.net%2Fm.layouts%2FflatLayout%2Fimages%2Ftheqoo_logo.png&w=384&q=75",
-      "ts": "2026-12-30T23:50:57+09:00"
-    },
-    "https://www.hotdeals.kr/deals/DomesticDealbada/34006": {
-      "url": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic&wr_id=573643&page=1",
-      "image": "https://www.hotdeals.kr/_next/image?url=http%3A%2F%2Fcdn.dealbada.com%2Fdata%2Feditor%2F2612%2F2e2239e5d611d1c2c46ce050c3029acc_1798638746_4572.jpg&w=384&q=75",
-      "ts": "2026-12-30T23:50:55+09:00"
-    },
-    "https://www.hotdeals.kr/deals/DasajaHotDeal/6398111": {
-      "url": "https://dasaja.co.kr/saja_korea/639811",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_30%2F9a4c829d3c7f4026b1a436d61ea586a7.jpg&w=384&q=75",
-      "ts": "2026-12-30T23:50:52+09:00"
-    },
-    "https://www.hotdeals.kr/deals/DasajaHotDeal/372442": {
-      "url": "https://dasaja.co.kr/saja_ali/37244",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fwww.kanil.co.kr%2Fimg%2Fgen%2F2026_12_30%2F9a33603f13ab45b5956639270a6b54b1.jpg&w=384&q=75",
-      "ts": "2026-12-30T23:50:49+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/376798": {
-      "url": "https://party.inven.co.kr/hotdeal/view/376798",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F30%2Fdata%2Fthumb%2Fn1536565282914825.jpg&w=384&q=75",
-      "ts": "2026-12-30T23:50:47+09:00"
-    },
-    "https://www.hotdeals.kr/deals/InvenHotDeal/376800": {
-      "url": "https://party.inven.co.kr/hotdeal/view/376800",
-      "image": "https://www.hotdeals.kr/_next/image?url=https%3A%2F%2Fupload3.inven.co.kr%2Fupload%2F2026%2F12%2F30%2Fdata%2Fthumb%2Fn1961223605919902.png&w=384&q=75",
-      "ts": "2026-12-30T23:50:45+09:00"
     }
   }
 }
